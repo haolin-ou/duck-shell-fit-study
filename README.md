@@ -57,3 +57,13 @@ The six files preserve foot, head, leg sleeve, neck sleeve variants and torso ge
 The portable `preset.json` preserves part names, attachment body names, dimensions, colors and reference transforms; only mesh paths and JSON formatting changed. STL coordinates remain in the attachment body's local frame, in metres. It is not a standalone articulated robot, and the archived integration script still requires the absent upstream runtime and intermediate datasets.
 
 Run `python assets/wrapped-shell/verify.py` with standard-library Python 3.11. All 27 files passed hash, binary STL length, finite-coordinate and preset bounding-box checks on 2026-12-03. Stored centers and dimensions match mesh coordinates within 0.001 mm. This is a numerical consistency tolerance, not manufacturing precision. All shell part masses remain zero/unassigned and collision flags are disabled in the visual preset; it is not evidence of an added-weight test. The existing ground penetration and shell-interference failures are not resolved by recovering these files. No new fit simulation, watertightness, printability, hardware or strength validation is claimed.
+
+## Complete historical inspection records and preparation scripts
+
+![Stored shell inspection counts](figures/historical-crossing-records.png)
+
+The three full JSON reports in `evidence/historical-shell-reports/` retain all pose and pair records. Across 22 poses each, the baseline, proportional and wrapped snapshots contain respectively 2,412, 1,994 and 216 crossing pair records. All three retain `crossing` status. These are per-pose records, not unique physical collisions. The model signatures differ, so this is a record of design iterations rather than a controlled benchmark. The wrapped snapshot still has 216 shell/shell crossings and does not establish a collision-free design.
+
+The archive's 44 original Python preparation scripts are now preserved under `artifacts/shell-fit/`. `historical-tooling-manifest.json` records their unchanged hashes and the three report transformations: only private source/report paths and JSON formatting changed. Missing snapshots and upstream robot dependencies still prevent a complete replay; these scripts were parsed, not executed as a complete pipeline.
+
+Run `python audit_shell_records.py` with Python 3.11 to verify all 47 hashes, parse the 44 source files, and independently recount the three reports. This passed on 2026-12-03, including finite pose coordinates and agreement with stored summaries. `historical-records-validation.json` preserves that result. To recreate the figure, install matplotlib 3.11.2 and run `python plot_shell_records.py`. The figure uses stored JSON values; no geometry simulation or hardware experiment was rerun for this addition.
