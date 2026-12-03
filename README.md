@@ -67,3 +67,24 @@ The three full JSON reports in `evidence/historical-shell-reports/` retain all p
 The archive's 44 original Python preparation scripts are now preserved under `artifacts/shell-fit/`. `historical-tooling-manifest.json` records their unchanged hashes and the three report transformations: only private source/report paths and JSON formatting changed. Missing snapshots and upstream robot dependencies still prevent a complete replay; these scripts were parsed, not executed as a complete pipeline.
 
 Run `python audit_shell_records.py` with Python 3.11 to verify all 47 hashes, parse the 44 source files, and independently recount the three reports. This passed on 2026-12-03, including finite pose coordinates and agreement with stored summaries. `historical-records-validation.json` preserves that result. To recreate the figure, install matplotlib 3.11.2 and run `python plot_shell_records.py`. The figure uses stored JSON values; no geometry simulation or hardware experiment was rerun for this addition.
+
+## Detailed historical shell evidence
+
+These recovered files extend the historical evidence archive. Their checks verify preserved artifacts; they do not establish new hardware, training or full-scene simulation results. Existing failures and reproduction limits remain applicable.
+
+- [Component fit records](evidence/component-fit-records/README.md)
+- [Inspection history and recorded failures](evidence/inspection-history/README.md)
+- [Baseline assembly presets](assets/baseline-presets/README.md)
+- [World-coordinate components in millimetres](assets/world-mm-components/README.md)
+
+[Historical project gallery](evidence/historical-gallery/README.md) preserves original inspection and viewer screenshots with their evidence limits.
+
+[Recovered historical notes and logs](evidence/recovered-notes/README.md) distinguishes original recorded claims from current validation.
+
+[Native fitted-shell arrays](assets/native-shell-arrays/README.md) preserve numeric shell geometry in metres, with provenance and an offline NumPy audit.
+
+[Historical shell pose subsets](evidence/shell-pose-subsets/README.md) preserve local shell arrays from nine inspection records; upstream robot arrays are omitted, so these subsets alone cannot reproduce collision checks.
+
+[Historical construction arrays](assets/construction-arrays/README.md) preserve clearance cutters, shoe patches and envelope intermediates; check each file's units and validation limits.
+
+[Editable shell scene preparation](assets/native-shell-scenes/README.md) documents two recovered Blender subsets and their validation; release upload is pending.
