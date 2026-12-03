@@ -1,6 +1,6 @@
 # Duck shell fit and interference study
 
-A bounded release of the duck costume/outer-shell fitting work: original fitting scripts, historical reports, and an independently runnable geometric checker test suite. The full Blender costume and original robot snapshots are not distributed because their asset provenance is incomplete. This project is geometry/assembly analysis, **not a new gait policy or a physical added-weight test**.
+A bounded release of the duck costume/outer-shell fitting work: original fitting scripts, historical reports, and an independently runnable geometric checker test suite. The full Blender costume and original robot snapshots are not distributed. A traceable baseline shell-only STL export has now been added; it contains no embedded reference image or upstream robot CAD. This project is geometry/assembly analysis, **not a new gait policy or a physical added-weight test**.
 
 ![Historical ground penetration](figures/historical-floor-clearance.png)
 
@@ -33,3 +33,13 @@ No continuous-motion collision guarantee, manufacturing clearance, actuator load
 ## Provenance
 
 `source-manifest.json` records source and published hashes. All selected original code/reports are unchanged except two private filesystem paths in `delivery-summary.json`, replaced with artifact basenames. Parent robot work derives from Pollen Robotics Microduck and the BAM actuator ecosystem; neither upstream hardware design nor pretrained policy is claimed as original work. No robot model or external artwork license is granted here. The original local files remain intact.
+
+## Recovered baseline shell-only meshes
+
+![Historical assembly preview](assets/plush-shell-export/preview-historical.png)
+
+`assets/plush-shell-export/meshes` contains 24 original binary STL files (445,878 triangles, about 22.3 MB). They match the retained local `shark_duck_plush_v2/assembly/manifest.json` triangle counts. The local `export_shell.py` exports the project's plush shell geometry before separately importing prototype robot geometry; this selection includes only the listed shell STL files, not that upstream prototype. The historical preview is copied from the same assembly directory, not freshly rendered.
+
+These are the **baseline 24-part export**, not the later 27-part wrapped/fitted scene in the historical delivery report. Do not combine their identities or claim the final 22-pose checks validate these standalone meshes. STL coordinates are local to the listed parent body, in metres as written by the original exporter; world-bound metadata in the original manifest is separately labelled millimetres. Individual STL files do not contain attachment transforms, colours or robot articulation, so opening them together is not a complete assembly reconstruction. No physical mass, watertightness or print readiness is asserted.
+
+Run `python verify_mesh_assets.py` (standard-library Python 3.11) to verify hashes, binary STL lengths, triangle counts and finite coordinates. All 24 passed. `export-manifest.json` replaces the private source path with a basename and retains the source model hash. The costume follows a user-supplied reference; original concept/character authorship and blanket redistribution rights over reference artwork are not claimed. No reference artwork is embedded in these STL files.
