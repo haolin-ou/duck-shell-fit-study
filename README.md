@@ -87,4 +87,4 @@ These recovered files extend the historical evidence archive. Their checks verif
 
 [Historical construction arrays](assets/construction-arrays/README.md) preserve clearance cutters, shoe patches and envelope intermediates; check each file's units and validation limits.
 
-[Editable shell scene preparation](assets/native-shell-scenes/README.md) documents two recovered Blender subsets and their validation; release upload is pending.
+[Editable shell scenes](assets/native-shell-scenes/README.md) are available as two native Blender files in the [verified release](https://github.com/haolin-ou/duck-shell-fit-study/releases/tag/shell-assembly-subsets-2026-12-04), with original source hashes and validation limits.
