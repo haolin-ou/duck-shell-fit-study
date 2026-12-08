@@ -1,5 +1,7 @@
 # Duck shell fit and interference study
 
+[English README](README.en.md)
+
 A bounded release of the duck costume/outer-shell fitting work: original fitting scripts, historical reports, and an independently runnable geometric checker test suite. The full Blender costume and original robot snapshots are not distributed. A traceable baseline shell-only STL export has now been added; it contains no embedded reference image or upstream robot CAD. This project is geometry/assembly analysis, **not a new gait policy or a physical added-weight test**.
 
 ![Historical ground penetration](figures/historical-floor-clearance.png)
